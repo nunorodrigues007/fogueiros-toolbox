@@ -1,0 +1,7 @@
+//@version=6
+// Fogueiro's Toolbox — script de verificação (ver RUNBOOK.md, passo 2b)
+// Devolve o último fecho e a soma dos últimos N fechos, calculados no servidor do TradingView.
+indicator("Fogueiro verificacao")
+n = input.int(60, "N (número de fechos no raw)", minval=1, maxval=5000)
+plot(close, "fecho")
+plot(math.sum(close, n), "soma")

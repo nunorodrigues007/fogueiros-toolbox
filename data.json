@@ -1,9 +1,10 @@
 {
  "versao_regras": "v0.2",
  "sessao": "2026-11-27",
- "gerado_em": "2026-11-28T09:14Z",
+ "gerado_em": "2026-11-28T09:22Z",
  "fonte": "TradingView MCP (get_ohlcv)",
  "avisos": [],
+ "verificado": true,
  "mp": {
   "indices": [
    {

@@ -5,6 +5,7 @@ Fogueiro's Toolbox — cálculo determinístico dos indicadores.
 Uso:
     python3 compute.py raw/AAAA-MM-DD.json            # escreve data.json
     python3 compute.py raw/AAAA-MM-DD.json --notas notas.json
+    python3 compute.py raw/AAAA-MM-DD.json --sem-verificacao   # só execução manual
 
 Entrada: ficheiro raw com fechos (ver RUNBOOK.md, passo 2).
 Saída:   data.json (lido pelo index.html).
@@ -59,6 +60,32 @@ def sma(c, n, offset=0):
     return sum(c[end - n:end]) / n
 
 
+def verificar(raw):
+    """Chave de segurança: compara cada série do raw com valores calculados no
+    servidor do TradingView (verificar.pine): nº de fechos, data e valor do último
+    fecho, e soma de todos os fechos. Devolve a lista de erros (vazia = OK)."""
+    V = raw.get("verificacao")
+    if not V:
+        return ["raw sem bloco 'verificacao'"]
+    erros = []
+    series = [("D:" + s, v) for s, v in raw["daily"].items()] + \
+             [("W:" + s, v) for s, v in raw["weekly"].items()]
+    for k, v in series:
+        ref = V.get(k)
+        if ref is None:
+            erros.append(f"{k}: sem verificação"); continue
+        c = v["c"]
+        if len(c) != ref["n"]:
+            erros.append(f"{k}: {len(c)} fechos no raw, verificação feita com N={ref['n']}")
+        if v["last_t"] != ref["t"]:
+            erros.append(f"{k}: last_t {v['last_t']} ≠ {ref['t']}")
+        if abs(c[-1] - ref["fecho"]) > 1e-9 * max(1, abs(ref["fecho"])):
+            erros.append(f"{k}: último fecho {c[-1]} ≠ {ref['fecho']}")
+        if abs(sum(c) - ref["soma"]) > 1e-7 * max(1, abs(ref["soma"])):
+            erros.append(f"{k}: soma {sum(c):.6f} ≠ {ref['soma']} (há fechos mal copiados)")
+    return erros
+
+
 def d(ts):
     return datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%d")
 
@@ -70,6 +97,15 @@ def main():
         notas = json.load(open(sys.argv[sys.argv.index("--notas") + 1]))
     D, W = raw["daily"], raw["weekly"]
     avisos = []
+
+    erros = verificar(raw)
+    if erros and "--sem-verificacao" not in sys.argv:
+        print("VERIFICAÇÃO FALHOU — data.json NÃO foi escrito:")
+        for e in erros: print("  -", e)
+        sys.exit(2)
+    verificado = not erros
+    if erros:
+        avisos.append("Dados NÃO verificados contra o TradingView (execução manual)")
 
     # Verificação de datas: os índices EUA têm de terminar na mesma sessão
     us = ["SP:SPX", "NYSE:NYA", "NASDAQ:IXIC", "SP:SP600", "ICE:PSE",
@@ -174,6 +210,7 @@ def main():
         "gerado_em": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "fonte": raw.get("source", ""),
         "avisos": avisos,
+        "verificado": verificado,
         "mp": {"indices": mp, "positivos": n_pos, "status": mp_status, "nota": notas.get("mp", "")},
         "lp": {"indices": lp, "positivos": n_lp, "status": lp_status, "nota": notas.get("lp", "")},
         "dois_segundos": {"new_lows": nl, "limite": DOIS_SEG_LIMITE, "status": dois_status,
@@ -197,7 +234,7 @@ def main():
     print(json.dumps({k: out[k]["status"] for k in
                       ["mp", "lp", "dois_segundos", "ajuste_fino", "volume_blastoff", "yield_curve"]},
                      ensure_ascii=False))
-    print("sessao:", sessao, "| avisos:", avisos or "nenhum")
+    print("sessao:", sessao, "| verificado:", verificado, "| avisos:", avisos or "nenhum")
 
 
 if __name__ == "__main__":

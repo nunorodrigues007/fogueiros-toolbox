@@ -310,7 +310,7 @@
   </div>
 
   <div class="footer">
-    Dados de mercado reais (TradingView), recolhidos uma vez por dia útil após o fecho de Wall Street.<br>
+    Dados de mercado reais (TradingView), recolhidos uma vez por dia útil após o fecho de Wall Street · <span id="verif">—</span><br>
     Estados calculados por regras fixas — <a href="RULES.md">RULES.md</a> (<span id="ver">—</span>) · <a href="RUNBOOK.md">processo</a><br>
     Não constitui aconselhamento financeiro.<br><br>
     Inspirado no <em>Fogueiro's Toolbox</em> — geotime.no.sapo.pt (2007–2017)
@@ -351,6 +351,7 @@ async function loadAll() {
     const sess = new Date(d.sessao + 'T12:00:00Z');
     $('ft-date').textContent = 'Sessão de ' + sess.toLocaleDateString('pt-PT', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
     $('ver').textContent = d.versao_regras;
+    $('verif').textContent = d.verificado ? '✓ fechos verificados contra o TradingView' : '⚠ dados não verificados';
     if (d.avisos && d.avisos.length) { $('warn').style.display = 'block'; $('warn').textContent = '⚠ ' + d.avisos.join(' · '); }
 
     master('mp', d.mp.status, d.mp.positivos + '/5 índices positivos');
