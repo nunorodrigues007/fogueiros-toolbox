@@ -8,11 +8,11 @@ Este processo pode ser executado por qualquer agente com acesso ao MCP do Tradin
 
 | Bloco | Símbolos | interval | count |
 |---|---|---|---|
-| Índices MP | `SP:SPX`, `NYSE:NYA`, `NASDAQ:IXIC`, `SP:SP600`, `ICE:PSE` | 1D | 60 |
+| Índices MP | `SP:SPX`, `NYSE:NYA`, `NASDAQ:IXIC`, `SP:SP600`, `ICE:PSE` | 1D | 120 |
 | Destaques | `TVC:UKX`, `XETR:DAX`, `AMEX:FXI`, `TVC:GOLD`, `TVC:USOIL`, `TVC:DXY` | 1D | 55 |
 | Amplitude | `INDEX:MALN` | 1D | 60 |
 | Volume | `USI:UVOL`, `USI:DVOL` | 1D | 63 |
-| Semanal | `SP:SPX`, `ICE:PSE` | 1W | 35 |
+| Semanal | `SP:SPX`, `ICE:PSE` | 1W | 60 |
 | Yields | `TVC:US01MY`, `TVC:US03MY`, `TVC:US06MY`, `TVC:US01Y`, `TVC:US02Y`, `TVC:US05Y`, `TVC:US10Y`, `TVC:US30Y` | `get_symbol_data_batch`, coluna `close` | — |
 
 ## 2. Gravar `raw/AAAA-MM-DD.json` (AAAA-MM-DD = data da sessão)

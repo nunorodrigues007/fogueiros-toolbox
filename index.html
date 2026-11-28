@@ -251,7 +251,7 @@
     <div class="master-detail" id="mp-detail">—</div>
   </div>
   <div class="card">
-    <div class="card-head"><span class="card-title">5 Índices — fecho vs MM25 / MM50</span><span class="badge neu" id="mp-badge">—</span></div>
+    <div class="card-head"><span class="card-title">5 Índices — fecho vs MM25 / MM50 (com histerese)</span><span class="badge neu" id="mp-badge">—</span></div>
     <div class="card-body"><div class="idx-grid" id="mp-grid"></div><div class="ai-note" id="mp-ai">—</div></div>
   </div>
 
@@ -260,7 +260,7 @@
     <div class="master-detail" id="lp-detail">—</div>
   </div>
   <div class="card">
-    <div class="card-head"><span class="card-title">2 Índices — fecho semanal vs MM30 semanal</span></div>
+    <div class="card-head"><span class="card-title">2 Índices — semanal vs MM20 / MM39 (2 semanas)</span></div>
     <div class="card-body"><div class="idx-grid" id="lp-grid"></div><div class="ai-note" id="lp-ai">—</div></div>
   </div>
 
@@ -290,8 +290,8 @@
     <div class="card-body">
       <div class="blast-row"><span class="blast-name">Rácio Up/Down Volume (sessão)</span><span class="blast-val" id="vbo-ratio">—</span></div>
       <div class="blast-row"><span class="blast-name">Dias ≥ 9:1 — últimas 21 sessões</span><span class="blast-val" id="vbo-days">—</span></div>
-      <div class="blast-row"><span class="blast-name">Dias ≥ 9:1 — últimas 63 sessões</span><span class="blast-val" id="vbo-days63">—</span></div>
-      <div class="blast-row"><span class="blast-name">Sinal Blast-Off activo (≥2 em 63)</span><span class="blast-val" id="vbo-signal">—</span></div>
+      <div class="blast-row"><span class="blast-name">Dias ≥ 9:1 — últimas 63 sessões (3 meses)</span><span class="blast-val" id="vbo-days63">—</span></div>
+      <div class="blast-row"><span class="blast-name">Sinal Blast-Off activo (≥2 dias 9:1 num mês)</span><span class="blast-val" id="vbo-signal">—</span></div>
       <div class="ai-note" id="vbo-ai">—</div>
     </div>
   </div>
@@ -358,8 +358,8 @@ async function loadAll() {
     grid('mp-grid', d.mp.indices, i => `${fmt(i.close)} · MM25 ${fmt(i.mm25)} · MM50 ${fmt(i.mm50)}`);
     note('mp-ai', d.mp.nota);
 
-    master('lp', d.lp.status, d.lp.positivos + '/2 acima da MM30 semanal');
-    grid('lp-grid', d.lp.indices, i => `${fmt(i.close)} · MM30s ${fmt(i.mm30w)}`);
+    master('lp', d.lp.status, d.lp.positivos + '/2 índices positivos');
+    grid('lp-grid', d.lp.indices, i => `${fmt(i.close)} · MM20s ${fmt(i.mm20w)} · MM39s ${fmt(i.mm39w)}`);
     note('lp-ai', d.lp.nota);
 
     const ds = d.dois_segundos, ok = ds.status === 'POSITIVO';
