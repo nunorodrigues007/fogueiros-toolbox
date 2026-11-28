@@ -14,7 +14,7 @@ Os dados usados são sempre os fechos da última sessão fechada. O texto das no
 | 6 | **Yield Curve** | Yields dos Treasuries 1M, 3M, 6M, 1Y, 2Y, 5Y, 10Y e 30Y (`TVC:US01MY` … `TVC:US30Y`) | Spread = 10Y − 3M | INVERTIDA se spread < 0; senão NORMAL |
 | 7 | **Destaques** | FTSE 100 (`TVC:UKX`), DAX (`XETR:DAX`), FXI (`AMEX:FXI`), Ouro (`TVC:GOLD`), WTI (`TVC:USOIL`) e DXY (`TVC:DXY`) | Positivo se o fecho > MM50 diária | Por mercado |
 
-\* O original usava o **ML Technology 100**, um índice que já não é publicado. Foi substituído pelo NYSE Arca Tech 100 (`ICE:PSE`), também um índice de 100 tecnológicas com ponderação igual.
+\* O original usava o **ML Technology 100**, um índice que já não é publicado. Foi substituído pelo NYSE Arca Tech 100 (`ICE:PSE`), também com 100 tecnológicas. O ML Tech 100 tinha ponderação igual e o Arca Tech 100 é ponderado pelo preço, por isso não são idênticos.
 
 ## Pontos a validar contra o original
 - A regra do agregado do Médio Prazo (aqui ≥ 3/5) e do Longo Prazo com 1/2 positivo
