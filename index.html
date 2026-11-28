@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Toolbox">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f5f4f0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
 <title>Fogueiro's Toolbox — Sentimento de Mercado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -229,6 +236,12 @@
   .legenda { margin-top:10px; padding:10px 12px; border:1px dashed var(--border-strong); border-radius:var(--radius-sm); font-size:11.5px; line-height:1.6; color:var(--text-muted); }
   .legenda b { color:var(--text); font-weight:500; }
   .legenda .src { display:block; margin-top:5px; font-size:10.5px; font-style:italic; opacity:.85; }
+  @media (max-width: 560px) {
+    body { padding: 1.25rem 0.75rem; padding-top: max(1.25rem, env(safe-area-inset-top)); }
+    .header-right { align-items: flex-start; width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+    .date-txt { width: 100%; }
+    .master-detail { max-width: 45%; }
+  }
   .ytbl { width:100%; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-muted); margin-top:6px; text-align:center; }
 </style>
 </head>
