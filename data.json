@@ -1,0 +1,208 @@
+{
+ "versao_regras": "v0-provisoria",
+ "sessao": "2026-11-27",
+ "gerado_em": "2026-11-28T08:59Z",
+ "fonte": "TradingView MCP (get_ohlcv)",
+ "avisos": [],
+ "mp": {
+  "indices": [
+   {
+    "name": "S&P 500",
+    "pos": false,
+    "close": 7297.49,
+    "mm25": 7461.07,
+    "mm50": 7595.72,
+    "mm": "< MM25 · < MM50"
+   },
+   {
+    "name": "NYSE Composite",
+    "pos": false,
+    "close": 23791.35,
+    "mm25": 24026.28,
+    "mm50": 23966.39,
+    "mm": "< MM25 · < MM50"
+   },
+   {
+    "name": "Nasdaq Composite",
+    "pos": false,
+    "close": 24129.5,
+    "mm25": 24941.29,
+    "mm50": 25932.91,
+    "mm": "< MM25 · < MM50"
+   },
+   {
+    "name": "S&P 600 Small Caps",
+    "pos": false,
+    "close": 1680.85,
+    "mm25": 1687.7,
+    "mm50": 1681.16,
+    "mm": "< MM25 · < MM50"
+   },
+   {
+    "name": "NYSE Arca Tech 100",
+    "pos": false,
+    "close": 9741.49,
+    "mm25": 10077.03,
+    "mm50": 10424.49,
+    "mm": "< MM25 · < MM50"
+   }
+  ],
+  "positivos": 0,
+  "status": "NEGATIVO",
+  "nota": "0/5 índices acima da MM25 e da MM50. NYSE Composite e S&P 600 estão a menos de 1% das médias; S&P 500, Nasdaq e Arca Tech estão claramente abaixo."
+ },
+ "lp": {
+  "indices": [
+   {
+    "name": "S&P 500",
+    "pos": false,
+    "close": 7297.49,
+    "mm30w": 7539.72,
+    "mm": "Abaixo MM30 sem."
+   },
+   {
+    "name": "NYSE Arca Tech 100",
+    "pos": false,
+    "close": 9741.49,
+    "mm30w": 10363.04,
+    "mm": "Abaixo MM30 sem."
+   }
+  ],
+  "positivos": 0,
+  "status": "NEGATIVO",
+  "nota": "S&P 500 (7297) e Arca Tech 100 (9741) fecham a semana abaixo da MM30 semanal (7540 e 10363)."
+ },
+ "dois_segundos": {
+  "new_lows": 6,
+  "limite": 40,
+  "status": "POSITIVO",
+  "nota": "6 novos mínimos na NYSE, abaixo do limite de 40."
+ },
+ "ajuste_fino": {
+  "indices": [
+   {
+    "name": "S&P 500",
+    "up": false,
+    "delta": -14.64
+   },
+   {
+    "name": "NYSE Composite",
+    "up": false,
+    "delta": -19.37
+   },
+   {
+    "name": "Nasdaq Composite",
+    "up": false,
+    "delta": -75.17
+   },
+   {
+    "name": "S&P 600 Small Caps",
+    "up": false,
+    "delta": -0.23
+   },
+   {
+    "name": "NYSE Arca Tech 100",
+    "up": false,
+    "delta": -28.94
+   }
+  ],
+  "a_subir": 0,
+  "status": "NEGATIVO",
+  "nota": "As 5 MM25 descem face à sessão anterior; a do S&P 600 está praticamente plana (-0,23)."
+ },
+ "volume_blastoff": {
+  "ratio_hoje": 6.14,
+  "dias_9_1_mes": 0,
+  "dias_9_1_63s": 0,
+  "signal_activo": false,
+  "status": "INACTIVO",
+  "nota": "Rácio de 6,1:1 na sessão de 27/11 (meia sessão). Nenhum dia ≥ 9:1 nas últimas 63 sessões."
+ },
+ "yield_curve": {
+  "tenores": [
+   {
+    "tenor": "1M",
+    "rate": 4.183
+   },
+   {
+    "tenor": "3M",
+    "rate": 4.263
+   },
+   {
+    "tenor": "6M",
+    "rate": 4.494
+   },
+   {
+    "tenor": "1Y",
+    "rate": 4.612
+   },
+   {
+    "tenor": "2Y",
+    "rate": 4.71
+   },
+   {
+    "tenor": "5Y",
+    "rate": 4.744
+   },
+   {
+    "tenor": "10Y",
+    "rate": 4.936
+   },
+   {
+    "tenor": "30Y",
+    "rate": 5.327
+   }
+  ],
+  "spread_10y_3m": 0.673,
+  "invertida": false,
+  "status": "NORMAL",
+  "nota": "Curva positiva: 10Y 4,94% vs 3M 4,26% (+0,67 p.p.)."
+ },
+ "destaques": {
+  "items": [
+   {
+    "name": "FTSE 100",
+    "pos": true,
+    "close": 10698.8,
+    "mm50": 10665.661,
+    "mm": "Acima MM50"
+   },
+   {
+    "name": "DAX",
+    "pos": false,
+    "close": 25441.24,
+    "mm50": 25578.028,
+    "mm": "Abaixo MM50"
+   },
+   {
+    "name": "China (FXI)",
+    "pos": false,
+    "close": 31.99,
+    "mm50": 33.434,
+    "mm": "Abaixo MM50"
+   },
+   {
+    "name": "Ouro",
+    "pos": false,
+    "close": 3653.55,
+    "mm50": 4034.368,
+    "mm": "Abaixo MM50"
+   },
+   {
+    "name": "Petróleo WTI",
+    "pos": false,
+    "close": 83.32,
+    "mm50": 91.971,
+    "mm": "Abaixo MM50"
+   },
+   {
+    "name": "Dólar (DXY)",
+    "pos": true,
+    "close": 104.035,
+    "mm50": 102.278,
+    "mm": "Acima MM50"
+   }
+  ],
+  "nota": "Acima da MM50: FTSE 100 e DXY. Abaixo: DAX, FXI, Ouro e WTI."
+ }
+}
