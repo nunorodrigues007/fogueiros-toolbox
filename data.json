@@ -1,7 +1,7 @@
 {
- "versao_regras": "v0-provisoria",
+ "versao_regras": "v0.1-provisoria",
  "sessao": "2026-11-27",
- "gerado_em": "2026-11-28T08:59Z",
+ "gerado_em": "2026-11-28T09:10Z",
  "fonte": "TradingView MCP (get_ohlcv)",
  "avisos": [],
  "mp": {
@@ -75,8 +75,20 @@
  "dois_segundos": {
   "new_lows": 6,
   "limite": 40,
-  "status": "POSITIVO",
-  "nota": "6 novos mínimos na NYSE, abaixo do limite de 40."
+  "status": "NEGATIVO",
+  "sessoes_abaixo": 1,
+  "sessoes_acima": 0,
+  "dias_pos": 5,
+  "dias_neg": 2,
+  "estado_ha_sessoes": 55,
+  "ultimas5": [
+   256,
+   86,
+   91,
+   150,
+   6
+  ],
+  "nota": "6 novos mínimos em 27/11, a 1.ª sessão abaixo de 40; faltam 4 sessões seguidas < 40 para inverter. Estado NEGATIVO desde o início de Setembro."
  },
  "ajuste_fino": {
   "indices": [
@@ -107,8 +119,9 @@
    }
   ],
   "a_subir": 0,
-  "status": "NEGATIVO",
-  "nota": "As 5 MM25 descem face à sessão anterior; a do S&P 600 está praticamente plana (-0,23)."
+  "status": "INACTIVO",
+  "sessoes_abaixo_40": 1,
+  "nota": "Ambas as condições por cumprir."
  },
  "volume_blastoff": {
   "ratio_hoje": 6.14,

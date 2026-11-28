@@ -271,11 +271,13 @@
         <div class="gauge-big" id="dois-val">—</div>
         <div class="gauge-sub" id="dois-sub">New Lows NYSE</div>
         <div class="score-bar"><div class="score-fill" id="dois-bar" style="width:0%;"></div></div>
-        <div style="font-size:12px;color:var(--text-muted);line-height:1.6;" id="dois-desc">—</div>
+        <div class="blast-row" style="font-size:12px;"><span class="blast-name">Sessões seguidas &lt; 40</span><span class="blast-val" id="dois-cnt">—</span></div>
+        <div class="blast-row" style="font-size:12px;"><span class="blast-name">Últimas 5 sessões</span><span class="blast-val" id="dois-last5">—</span></div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-top:6px;" id="dois-desc">—</div>
       </div>
     </div>
     <div class="card" style="margin-bottom:0;">
-      <div class="card-head"><span class="card-title">Ajuste Fino MM25</span><span class="badge neu" id="af-badge">—</span></div>
+      <div class="card-head"><span class="card-title">Ajuste Fino (2" × MM25)</span><span class="badge neu" id="af-badge">—</span></div>
       <div class="card-body">
         <div id="af-grid" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;"></div>
         <div style="font-size:11px;color:var(--text-muted);line-height:1.5;" id="af-desc">—</div>
@@ -362,10 +364,12 @@ async function loadAll() {
 
     const ds = d.dois_segundos, ok = ds.status === 'POSITIVO';
     $('dois-val').textContent = ds.new_lows;
-    $('dois-val').style.color = ok ? 'var(--pos)' : '#d85a30';
-    $('dois-sub').textContent = 'New Lows NYSE · limite < ' + ds.limite;
+    $('dois-val').style.color = ds.new_lows < ds.limite ? 'var(--pos)' : '#d85a30';
+    $('dois-sub').textContent = 'New Lows NYSE (sessão) · limite 40';
+    $('dois-cnt').textContent = ds.sessoes_abaixo + ' / ' + ds.dias_pos;
+    $('dois-last5').textContent = ds.ultimas5.join(' · ');
     $('dois-bar').style.width = Math.min(100, ds.new_lows / 150 * 100) + '%';
-    $('dois-bar').style.background = ok ? 'var(--pos)' : '#d85a30';
+    $('dois-bar').style.background = ds.new_lows < ds.limite ? 'var(--pos)' : '#d85a30';
     badge('dois-badge', ds.status);
     note('dois-desc', ds.nota);
 
@@ -377,7 +381,7 @@ async function loadAll() {
         <span style="color:var(--text-muted);flex:1;">${i.name}</span>
         <span style="font-size:11px;font-family:'IBM Plex Mono',monospace;color:${i.up ? 'var(--pos)' : '#d85a30'};">${i.delta > 0 ? '+' : ''}${fmt(i.delta)}</span>
       </div>`).join('');
-    note('af-desc', af.nota);
+    note('af-desc', `MM25 a subir: ${af.a_subir}/5 · sessões seguidas < 40: ${af.sessoes_abaixo_40}/3. ` + (af.nota || ''));
 
     const v = d.volume_blastoff;
     badge('vbo-badge', v.status);

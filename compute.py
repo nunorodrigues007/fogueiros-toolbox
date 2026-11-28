@@ -25,10 +25,14 @@ MP_MIN_POSITIVOS = 3                 # ≥3 de 5 → POSITIVO
 LP_INDICES = [("SP:SPX", "S&P 500"), ("ICE:PSE", "NYSE Arca Tech 100")]
 LP_MM_SEMANAL = 30                   # Longo Prazo: fecho semanal > MM30 semanal
 
-DOIS_SEG_LIMITE = 40                 # Indicador 2": new lows NYSE < 40 → POSITIVO
+DOIS_SEG_LIMITE = 40                 # Indicador 2" (original Fogueiro, 2007):
+DOIS_SEG_DIAS_NEG = 2                #   passa a NEGATIVO com 2 sessões seguidas > 40
+DOIS_SEG_DIAS_POS = 5                #   inverte para POSITIVO com 5 sessões seguidas < 40
+                                     #   caso contrário mantém o estado anterior
 
-AF_LOOKBACK = 1                      # Ajuste Fino: MM25(hoje) > MM25(hoje-1) → a subir
-AF_MIN_SUBIR = 3                     # ≥3 de 5 MM25 a subir → POSITIVO
+AF_LOOKBACK = 1                      # MM25 a subir: MM25(hoje) > MM25(sessão anterior)
+AF_MIN_SUBIR = 3                     # Ajuste Fino (original): com 2" NEGATIVO, se houver
+AF_DIAS_ABAIXO = 3                   #   ≥3 sessões seguidas < 40 E ≥3/5 MM25 a subir → ACTIVO
 
 VBO_LIMIAR = 9.0                     # dia 9:1 = UVOL/DVOL ≥ 9
 VBO_JANELA_MES = 21                  # "último mês" = 21 sessões
@@ -94,8 +98,24 @@ def main():
     lp_status = "POSITIVO" if n_lp == len(lp) else "NEGATIVO" if n_lp == 0 else "NEUTRO"
 
     # ── Indicador 2 segundos
-    nl = D["INDEX:MALN"]["c"][-1]
-    dois_status = "POSITIVO" if nl < DOIS_SEG_LIMITE else "NEGATIVO"
+    serie = D["INDEX:MALN"]["c"]
+    nl = serie[-1]
+    estado, seg_abaixo, seg_acima, mudou_em = None, 0, 0, None
+    for i, v in enumerate(serie):
+        if v < DOIS_SEG_LIMITE:
+            seg_abaixo += 1; seg_acima = 0
+        elif v > DOIS_SEG_LIMITE:
+            seg_acima += 1; seg_abaixo = 0
+        else:                       # exactamente 40: interrompe ambas as contagens
+            seg_abaixo = seg_acima = 0
+        novo = estado
+        if seg_abaixo >= DOIS_SEG_DIAS_POS: novo = "POSITIVO"
+        if seg_acima >= DOIS_SEG_DIAS_NEG: novo = "NEGATIVO"
+        if novo != estado: estado, mudou_em = novo, len(serie) - 1 - i
+    if estado is None:
+        estado = "INDEFINIDO"
+        avisos.append("Indicador 2: histórico insuficiente para determinar o estado")
+    dois_status = estado
 
     # ── Ajuste Fino
     af = []
@@ -104,7 +124,9 @@ def main():
         hoje, antes = sma(c, MM_CURTA), sma(c, MM_CURTA, AF_LOOKBACK)
         af.append({"name": nome, "up": hoje > antes, "delta": round(hoje - antes, 2)})
     n_up = sum(i["up"] for i in af)
-    af_status = "POSITIVO" if n_up >= AF_MIN_SUBIR else "NEGATIVO"
+    af_activo = (dois_status != "POSITIVO" and seg_abaixo >= AF_DIAS_ABAIXO
+                 and n_up >= AF_MIN_SUBIR)
+    af_status = "ACTIVO" if af_activo else "INACTIVO"
 
     # ── Volume Blast-Off
     up, dn = D["USI:UVOL"]["c"], D["USI:DVOL"]["c"]
@@ -130,7 +152,7 @@ def main():
                      "mm": f"{'Acima' if f > m else 'Abaixo'} MM{DEST_MM}"})
 
     out = {
-        "versao_regras": "v0-provisoria",
+        "versao_regras": "v0.1-provisoria",
         "sessao": sessao,
         "gerado_em": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "fonte": raw.get("source", ""),
@@ -138,8 +160,12 @@ def main():
         "mp": {"indices": mp, "positivos": n_pos, "status": mp_status, "nota": notas.get("mp", "")},
         "lp": {"indices": lp, "positivos": n_lp, "status": lp_status, "nota": notas.get("lp", "")},
         "dois_segundos": {"new_lows": nl, "limite": DOIS_SEG_LIMITE, "status": dois_status,
+                          "sessoes_abaixo": seg_abaixo, "sessoes_acima": seg_acima,
+                          "dias_pos": DOIS_SEG_DIAS_POS, "dias_neg": DOIS_SEG_DIAS_NEG,
+                          "estado_ha_sessoes": mudou_em, "ultimas5": serie[-5:],
                           "nota": notas.get("dois_segundos", "")},
         "ajuste_fino": {"indices": af, "a_subir": n_up, "status": af_status,
+                        "sessoes_abaixo_40": seg_abaixo,
                         "nota": notas.get("ajuste_fino", "")},
         "volume_blastoff": {"ratio_hoje": round(ratios[-1], 2), "dias_9_1_mes": dias_mes,
                             "dias_9_1_63s": dias_sinal, "signal_activo": vbo_sinal,
