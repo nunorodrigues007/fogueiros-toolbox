@@ -226,6 +226,9 @@
 <style>
   .idx-mm.num { font-family:'IBM Plex Mono',monospace; font-size:10px; }
   .warn { background: var(--neg-bg); color: var(--neg); font-size:12px; padding:8px 12px; border-radius:var(--radius-sm); margin-bottom:1rem; display:none; }
+  .legenda { margin-top:10px; padding:10px 12px; border:1px dashed var(--border-strong); border-radius:var(--radius-sm); font-size:11.5px; line-height:1.6; color:var(--text-muted); }
+  .legenda b { color:var(--text); font-weight:500; }
+  .legenda .src { display:block; margin-top:5px; font-size:10.5px; font-style:italic; opacity:.85; }
   .ytbl { width:100%; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-muted); margin-top:6px; text-align:center; }
 </style>
 </head>
@@ -281,6 +284,11 @@
       <div class="card-body">
         <div id="af-grid" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;"></div>
         <div style="font-size:11px;color:var(--text-muted);line-height:1.5;" id="af-desc">—</div>
+        <div class="legenda">
+          <b>Como ler:</b> é uma afinação do Indicador 2" que procura <b>antecipar a passagem a positivo</b>. Fica <b>ACTIVO</b> quando, com o 2" ainda negativo, há <b>≥ 3 sessões seguidas com menos de 40 novos mínimos</b> e <b>≥ 3 das 5 MM25</b> do Médio Prazo já estão a subir. Segundo o Fogueiro, nessa situação pode-se iniciar a compra, porque é grande a probabilidade de as MM25 e MM50 virem a fazer um golden cross.
+          <b>INACTIVO</b> quer dizer que não há sinal antecipado e vale a leitura normal do 2".
+          <span class="src">Fonte: Fogueiro, fórum Caldeirão de Bolsa, 12/9/2007.</span>
+        </div>
       </div>
     </div>
   </div>
@@ -293,6 +301,11 @@
       <div class="blast-row"><span class="blast-name">Dias ≥ 9:1 — últimas 63 sessões (3 meses)</span><span class="blast-val" id="vbo-days63">—</span></div>
       <div class="blast-row"><span class="blast-name">Sinal Blast-Off activo (≥2 dias 9:1 num mês)</span><span class="blast-val" id="vbo-signal">—</span></div>
       <div class="ai-note" id="vbo-ai">—</div>
+      <div class="legenda">
+        <b>Como ler:</b> mede a força compradora na NYSE. Um <b>dia 9:1</b> é uma sessão em que o volume das acções que sobem é pelo menos 9 vezes o das que descem. <b>Dois dias 9:1 no espaço de um mês</b> formam o sinal Blast-Off, raro e típico do <b>início de grandes movimentos de alta</b>. Segundo a Cabot, historicamente o S&amp;P 500 subiu em média 6% nos 3 meses seguintes, 12% em 6 meses e 18% num ano.
+        <b>INACTIVO</b> é a situação normal e não é um sinal negativo: quer apenas dizer que não houve essa explosão de compras.
+        <span class="src">Fonte: Mike Cintolo (Cabot), citado pelo Fogueiro no fórum Caldeirão de Bolsa, Setembro de 2007.</span>
+      </div>
     </div>
   </div>
 
@@ -301,6 +314,10 @@
     <div class="card-body">
       <div class="yield-wrap"><div class="yield-bars" id="yc-bars"></div><table class="ytbl" id="yc-tbl"></table></div>
       <div class="ai-note" id="yc-ai">—</div>
+      <div class="legenda">
+        <b>Como ler:</b> mostra o juro dos Treasuries dos EUA por prazo, de 1 mês a 30 anos. <b>NORMAL</b> quer dizer que os prazos longos rendem mais do que os curtos (10 anos acima de 3 meses), o perfil habitual em expansão económica. <b>INVERTIDA</b> quer dizer que os juros curtos ficam acima dos longos (10 anos abaixo de 3 meses). Historicamente, a inversão antecedeu as recessões americanas, normalmente com 6 a 18 meses de atraso. O momento a vigiar é muitas vezes a <b>desinversão</b>, quando a curva volta a ficar positiva depois de ter estado invertida. A curva é um indicador de contexto macro e não entra nos sinais da Toolbox.
+        <span class="src">Leitura geral da curva. Não foi encontrado nenhum texto do Fogueiro sobre este indicador.</span>
+      </div>
     </div>
   </div>
 
