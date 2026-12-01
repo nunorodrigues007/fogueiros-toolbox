@@ -1,0 +1,9 @@
+{
+ "mp": "0/5 índices com fecho acima da MM25 e da MM50: os 5 fecham abaixo das duas médias. NYSE Composite e S&P 600 estão a menos de 1% das duas médias; Nasdaq e Arca Tech 100 a mais de 5% da MM50.",
+ "lp": "S&P 500 e Arca Tech 100 fecham a semana de 23/11 abaixo da MM20 e da MM39 semanais, tal como a semana anterior.",
+ "dois_segundos": "18 novos mínimos em 30/11, a 2.ª sessão seguida abaixo de 40; faltam 3 sessões seguidas < 40 para inverter. Estado NEGATIVO há 56 sessões.",
+ "ajuste_fino": "2 sessões seguidas < 40 (são precisas 3) e 0/5 MM25 a subir.",
+ "volume_blastoff": "Rácio de 0,61:1 em 30/11. Nenhum dia ≥ 9:1 no último mês nem nos últimos 3 meses.",
+ "yield_curve": "Curva positiva: 10Y 4,96% vs 3M 4,26% (+0,70 p.p.).",
+ "destaques": "Acima da MM50: FTSE 100 e DXY. Abaixo: DAX, FXI, Ouro e WTI."
+}
