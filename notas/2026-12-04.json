@@ -1,0 +1,9 @@
+{
+ "mp": "1/5 índices com fecho acima da MM25 e da MM50: NYSE Composite (+0,23% e +0,33%). O S&P 500 fecha abaixo das duas médias (−1,33% e −3,49%). Nasdaq (+0,36%) e Arca Tech 100 (+0,44%) fecham acima da MM25 e abaixo da MM50 (−3,80% e −3,51%). O S&P 600 fecha 0,07% abaixo da MM25 e 0,15% acima da MM50. O NYSE Composite e o Nasdaq usam o fecho de 03/12 (a barra de 04/12 ainda não estava fechada no TradingView).",
+ "lp": "S&P 500 e Arca Tech 100 fecham a semana de 30/11 abaixo da MM20 e da MM39 semanais, tal como a semana anterior.",
+ "dois_segundos": "48 novos mínimos em 04/12, segunda sessão seguida acima de 40 (66 e 48). Estado NEGATIVO há 58 sessões.",
+ "ajuste_fino": "0 sessões seguidas < 40 (são precisas 3) e 0/5 MM25 a subir (são precisas 3).",
+ "volume_blastoff": "Rácio de 0,94:1 em 04/12. Nenhum dia ≥ 9:1 no último mês nem nos últimos 3 meses.",
+ "yield_curve": "Curva positiva: 10Y 5,016% vs 3M 4,325% (+0,69 p.p.).",
+ "destaques": "Acima da MM50: FTSE 100 (+2,76%), DXY (+2,40%) e DAX (+1,23%). Abaixo: Ouro (−4,41%), FXI (−6,25%) e WTI (−8,85%)."
+}
