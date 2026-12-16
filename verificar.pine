@@ -1,7 +1,89 @@
 //@version=6
 // Fogueiro's Toolbox — script de verificação (ver RUNBOOK.md, passo 2b)
-// Devolve o último fecho e a soma dos últimos N fechos, calculados no servidor do TradingView.
+// Corre UMA vez, no gráfico SP:SPX 1D, e verifica as 16 séries do raw de uma só vez.
+// Para cada série devolve, calculados no servidor do TradingView no contexto do próprio
+// símbolo: a data do último fecho (t, em segundos), o último fecho e a soma dos últimos N fechos.
+// Nas semanais usa a última semana FECHADA (se a semana corrente ainda não fechou, usa a anterior).
+// lookahead_on: cada símbolo é lido na barra que contém a última sessão do gráfico (SP:SPX),
+// para não apanhar barras de sessões seguintes (ouro, petróleo e DXY abrem antes de Wall Street).
 indicator("Fogueiro verificacao")
-n = input.int(60, "N (número de fechos no raw)", minval=1, maxval=5000)
-plot(close, "fecho")
-plot(math.sum(close, n), "soma")
+
+n_mp   = input.int(120, "N índices MP (diário)",   minval=1, maxval=5000)
+n_dest = input.int(55,  "N destaques (diário)",    minval=1, maxval=5000)
+n_maln = input.int(60,  "N INDEX:MALN (diário)",   minval=1, maxval=5000)
+n_vol  = input.int(63,  "N UVOL/DVOL (diário)",    minval=1, maxval=5000)
+n_w    = input.int(60,  "N semanais",              minval=1, maxval=5000)
+
+f_d(int n) =>
+    [time / 1000, close, math.sum(close, n)]
+
+f_w(int n) =>
+    s = math.sum(close, n)
+    fechada = time_close <= timenow
+    [fechada ? time / 1000 : time[1] / 1000, fechada ? close : close[1], fechada ? s : s[1]]
+
+[t00, c00, s00] = request.security("SP:SPX",      "D", f_d(n_mp), lookahead = barmerge.lookahead_on)
+[t01, c01, s01] = request.security("NYSE:NYA",    "D", f_d(n_mp), lookahead = barmerge.lookahead_on)
+[t02, c02, s02] = request.security("NASDAQ:IXIC", "D", f_d(n_mp), lookahead = barmerge.lookahead_on)
+[t03, c03, s03] = request.security("SP:SP600",    "D", f_d(n_mp), lookahead = barmerge.lookahead_on)
+[t04, c04, s04] = request.security("ICE:PSE",     "D", f_d(n_mp), lookahead = barmerge.lookahead_on)
+[t05, c05, s05] = request.security("TVC:UKX",     "D", f_d(n_dest), lookahead = barmerge.lookahead_on)
+[t06, c06, s06] = request.security("XETR:DAX",    "D", f_d(n_dest), lookahead = barmerge.lookahead_on)
+[t07, c07, s07] = request.security("AMEX:FXI",    "D", f_d(n_dest), lookahead = barmerge.lookahead_on)
+[t08, c08, s08] = request.security("TVC:GOLD",    "D", f_d(n_dest), lookahead = barmerge.lookahead_on)
+[t09, c09, s09] = request.security("TVC:USOIL",   "D", f_d(n_dest), lookahead = barmerge.lookahead_on)
+[t10, c10, s10] = request.security("TVC:DXY",     "D", f_d(n_dest), lookahead = barmerge.lookahead_on)
+[t11, c11, s11] = request.security("INDEX:MALN",  "D", f_d(n_maln), lookahead = barmerge.lookahead_on)
+[t12, c12, s12] = request.security("USI:UVOL",    "D", f_d(n_vol), lookahead = barmerge.lookahead_on)
+[t13, c13, s13] = request.security("USI:DVOL",    "D", f_d(n_vol), lookahead = barmerge.lookahead_on)
+[t14, c14, s14] = request.security("SP:SPX",      "W", f_w(n_w), lookahead = barmerge.lookahead_on)
+[t15, c15, s15] = request.security("ICE:PSE",     "W", f_w(n_w), lookahead = barmerge.lookahead_on)
+
+plot(t00, "D:SP:SPX t")
+plot(c00, "D:SP:SPX fecho")
+plot(s00, "D:SP:SPX soma")
+plot(t01, "D:NYSE:NYA t")
+plot(c01, "D:NYSE:NYA fecho")
+plot(s01, "D:NYSE:NYA soma")
+plot(t02, "D:NASDAQ:IXIC t")
+plot(c02, "D:NASDAQ:IXIC fecho")
+plot(s02, "D:NASDAQ:IXIC soma")
+plot(t03, "D:SP:SP600 t")
+plot(c03, "D:SP:SP600 fecho")
+plot(s03, "D:SP:SP600 soma")
+plot(t04, "D:ICE:PSE t")
+plot(c04, "D:ICE:PSE fecho")
+plot(s04, "D:ICE:PSE soma")
+plot(t05, "D:TVC:UKX t")
+plot(c05, "D:TVC:UKX fecho")
+plot(s05, "D:TVC:UKX soma")
+plot(t06, "D:XETR:DAX t")
+plot(c06, "D:XETR:DAX fecho")
+plot(s06, "D:XETR:DAX soma")
+plot(t07, "D:AMEX:FXI t")
+plot(c07, "D:AMEX:FXI fecho")
+plot(s07, "D:AMEX:FXI soma")
+plot(t08, "D:TVC:GOLD t")
+plot(c08, "D:TVC:GOLD fecho")
+plot(s08, "D:TVC:GOLD soma")
+plot(t09, "D:TVC:USOIL t")
+plot(c09, "D:TVC:USOIL fecho")
+plot(s09, "D:TVC:USOIL soma")
+plot(t10, "D:TVC:DXY t")
+plot(c10, "D:TVC:DXY fecho")
+plot(s10, "D:TVC:DXY soma")
+plot(t11, "D:INDEX:MALN t")
+plot(c11, "D:INDEX:MALN fecho")
+plot(s11, "D:INDEX:MALN soma")
+plot(t12, "D:USI:UVOL t")
+plot(c12, "D:USI:UVOL fecho")
+plot(s12, "D:USI:UVOL soma")
+plot(t13, "D:USI:DVOL t")
+plot(c13, "D:USI:DVOL fecho")
+plot(s13, "D:USI:DVOL soma")
+plot(t14, "W:SP:SPX t")
+plot(c14, "W:SP:SPX fecho")
+plot(s14, "W:SP:SPX soma")
+plot(t15, "W:ICE:PSE t")
+plot(c15, "W:ICE:PSE fecho")
+plot(s15, "W:ICE:PSE soma")
