@@ -1,0 +1,9 @@
+{
+ "mp": "2/5 índices com fecho acima da MM25 e da MM50: Arca Tech 100 (+4,85% e +1,73%) e Nasdaq (+4,02% e +0,15%). O S&P 500 está entre as duas médias (+1,80% vs MM25 e −1,08% vs MM50) e mantém o valor anterior. Abaixo das duas: NYSE Composite (−1,11% e −2,62%) e S&P 600 (−0,88% e −2,32%). O NYSE Composite usa o fecho de 18/12 (a barra de 21/12 ainda não estava disponível no TradingView).",
+ "lp": "S&P 500 fecha a semana de 14/12 abaixo das duas médias semanais (−3,23% vs MM20 e −1,52% vs MM39). Arca Tech 100 fecha abaixo da MM20 (−0,66%) e acima da MM39 (+1,24%).",
+ "dois_segundos": "35 novos mínimos em 21/12, 2.ª sessão seguida abaixo de 40 (as últimas cinco: 222, 229, 76, 36 e 35). Estado NEGATIVO há 58 sessões.",
+ "ajuste_fino": "2 sessões seguidas < 40 (são precisas 3) e 1/5 MM25 a subir (são precisas 3).",
+ "volume_blastoff": "Rácio de 2,11:1 em 21/12. Nenhum dia ≥ 9:1 no último mês nem nos últimos 3 meses.",
+ "yield_curve": "Curva positiva: 10Y 5,016% vs 3M 4,413% (+0,60 p.p.).",
+ "destaques": "Acima da MM50: DXY (+2,56%), DAX (+0,48%) e FTSE 100 (+0,21%). Abaixo: FXI (−4,92%), Ouro (−6,51%) e WTI (−7,80%)."
+}
