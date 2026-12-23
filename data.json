@@ -1,10 +1,10 @@
 {
  "versao_regras": "v0.2",
- "sessao": "2026-12-21",
- "gerado_em": "2026-12-22T00:11Z",
+ "sessao": "2026-12-22",
+ "gerado_em": "2026-12-23T00:12Z",
  "fonte": "TradingView MCP (get_ohlcv)",
  "avisos": [
-  "Datas desalinhadas nos dados EUA: {\"SP:SPX\": \"2026-12-21\", \"NYSE:NYA\": \"2026-12-18\", \"NASDAQ:IXIC\": \"2026-12-21\", \"SP:SP600\": \"2026-12-21\", \"ICE:PSE\": \"2026-12-21\", \"INDEX:MALN\": \"2026-12-21\", \"USI:UVOL\": \"2026-12-21\", \"USI:DVOL\": \"2026-12-21\"}"
+  "Datas desalinhadas nos dados EUA: {\"SP:SPX\": \"2026-12-22\", \"NYSE:NYA\": \"2026-12-21\", \"NASDAQ:IXIC\": \"2026-12-22\", \"SP:SP600\": \"2026-12-22\", \"ICE:PSE\": \"2026-12-22\", \"INDEX:MALN\": \"2026-12-21\", \"USI:UVOL\": \"2026-12-22\", \"USI:DVOL\": \"2026-12-22\"}"
  ],
  "verificado": true,
  "mp": {
@@ -12,47 +12,47 @@
    {
     "name": "S&P 500",
     "pos": false,
-    "close": 7349.16,
-    "mm25": 7219.54,
-    "mm50": 7429.77,
+    "close": 7318.07,
+    "mm25": 7215.59,
+    "mm50": 7419.99,
     "mm": "> MM25 · < MM50"
    },
    {
     "name": "NYSE Composite",
     "pos": false,
-    "close": 23232.57,
-    "mm25": 23492.28,
-    "mm50": 23856.75,
+    "close": 23384.65,
+    "mm25": 23446.84,
+    "mm50": 23845.66,
     "mm": "< MM25 · < MM50"
    },
    {
     "name": "Nasdaq Composite",
     "pos": true,
-    "close": 25017.28,
-    "mm25": 24050.34,
-    "mm50": 24981.02,
-    "mm": "> MM25 · > MM50"
+    "close": 24745.98,
+    "mm25": 24059.79,
+    "mm50": 24931.02,
+    "mm": "> MM25 · < MM50"
    },
    {
     "name": "S&P 600 Small Caps",
     "pos": false,
-    "close": 1629.57,
-    "mm25": 1643.97,
-    "mm50": 1668.21,
+    "close": 1622.22,
+    "mm25": 1641.35,
+    "mm50": 1667.23,
     "mm": "< MM25 · < MM50"
    },
    {
     "name": "NYSE Arca Tech 100",
     "pos": true,
-    "close": 10304.14,
-    "mm25": 9827.66,
-    "mm50": 10128.96,
+    "close": 10178.58,
+    "mm25": 9837.98,
+    "mm50": 10115.68,
     "mm": "> MM25 · > MM50"
    }
   ],
   "positivos": 2,
   "status": "NEGATIVO",
-  "nota": "2/5 índices com fecho acima da MM25 e da MM50: Arca Tech 100 (+4,85% e +1,73%) e Nasdaq (+4,02% e +0,15%). O S&P 500 está entre as duas médias (+1,80% vs MM25 e −1,08% vs MM50) e mantém o valor anterior. Abaixo das duas: NYSE Composite (−1,11% e −2,62%) e S&P 600 (−0,88% e −2,32%). O NYSE Composite usa o fecho de 18/12 (a barra de 21/12 ainda não estava disponível no TradingView)."
+  "nota": "2/5 índices com valor +1: Arca Tech 100, acima das duas médias (+3,46% vs MM25 e +0,62% vs MM50), e Nasdaq, entre as duas médias (+2,85% e −0,74%), que mantém o valor anterior. O S&P 500 também está entre as médias (+1,42% e −1,37%) e mantém o valor anterior (−1). Abaixo das duas: NYSE Composite (−0,27% e −1,93%) e S&P 600 (−1,17% e −2,70%). O NYSE Composite usa o fecho de 21/12 (a barra de 22/12 ainda não estava disponível no TradingView)."
  },
  "lp": {
   "indices": [
@@ -93,134 +93,134 @@
    36,
    35
   ],
-  "nota": "35 novos mínimos em 21/12, 2.ª sessão seguida abaixo de 40 (as últimas cinco: 222, 229, 76, 36 e 35). Estado NEGATIVO há 58 sessões."
+  "nota": "35 novos mínimos, 2.ª sessão seguida abaixo de 40 (as últimas cinco: 222, 229, 76, 36 e 35). Estado NEGATIVO há 58 sessões. Usa o valor de 21/12 (a barra de 22/12 ainda não estava disponível no TradingView)."
  },
  "ajuste_fino": {
   "indices": [
    {
     "name": "S&P 500",
     "up": false,
-    "delta": -8.5
+    "delta": -3.94
    },
    {
     "name": "NYSE Composite",
     "up": false,
-    "delta": -49.38
+    "delta": -45.45
    },
    {
     "name": "Nasdaq Composite",
-    "up": false,
-    "delta": -4.76
+    "up": true,
+    "delta": 9.45
    },
    {
     "name": "S&P 600 Small Caps",
     "up": false,
-    "delta": -3.18
+    "delta": -2.62
    },
    {
     "name": "NYSE Arca Tech 100",
     "up": true,
-    "delta": 4.15
+    "delta": 10.32
    }
   ],
-  "a_subir": 1,
+  "a_subir": 2,
   "status": "INACTIVO",
   "sessoes_abaixo_40": 2,
-  "nota": "2 sessões seguidas < 40 (são precisas 3) e 1/5 MM25 a subir (são precisas 3)."
+  "nota": "2 sessões seguidas < 40 (são precisas 3) e 2/5 MM25 a subir (são precisas 3)."
  },
  "volume_blastoff": {
-  "ratio_hoje": 2.11,
+  "ratio_hoje": 1.24,
   "dias_9_1_mes": 0,
   "dias_9_1_63s": 0,
   "signal_activo": false,
   "status": "INACTIVO",
-  "nota": "Rácio de 2,11:1 em 21/12. Nenhum dia ≥ 9:1 no último mês nem nos últimos 3 meses."
+  "nota": "Rácio de 1,24:1 em 22/12. Nenhum dia ≥ 9:1 no último mês nem nos últimos 3 meses."
  },
  "yield_curve": {
   "tenores": [
    {
     "tenor": "1M",
-    "rate": 4.196
+    "rate": 4.205
    },
    {
     "tenor": "3M",
-    "rate": 4.413
+    "rate": 4.446
    },
    {
     "tenor": "6M",
-    "rate": 4.642
+    "rate": 4.661
    },
    {
     "tenor": "1Y",
-    "rate": 4.754
+    "rate": 4.734
    },
    {
     "tenor": "2Y",
-    "rate": 4.86
+    "rate": 4.854
    },
    {
     "tenor": "5Y",
-    "rate": 4.862
+    "rate": 4.865
    },
    {
     "tenor": "10Y",
-    "rate": 5.016
+    "rate": 5.024
    },
    {
     "tenor": "30Y",
-    "rate": 5.402
+    "rate": 5.419
    }
   ],
-  "spread_10y_3m": 0.603,
+  "spread_10y_3m": 0.578,
   "invertida": false,
   "status": "NORMAL",
-  "nota": "Curva positiva: 10Y 5,016% vs 3M 4,413% (+0,60 p.p.)."
+  "nota": "Curva positiva: 10Y 5,024% vs 3M 4,446% (+0,58 p.p.)."
  },
  "destaques": {
   "items": [
    {
     "name": "FTSE 100",
     "pos": true,
-    "close": 10753.45,
-    "mm50": 10731.312,
+    "close": 10802.33,
+    "mm50": 10734.352,
     "mm": "Acima MM50"
    },
    {
     "name": "DAX",
     "pos": true,
-    "close": 25786.97,
-    "mm50": 25664.144,
+    "close": 25939.93,
+    "mm50": 25677.745,
     "mm": "Acima MM50"
    },
    {
     "name": "China (FXI)",
     "pos": false,
-    "close": 30.89,
-    "mm50": 32.489,
+    "close": 31.2,
+    "mm50": 32.43,
     "mm": "Abaixo MM50"
    },
    {
     "name": "Ouro",
     "pos": false,
-    "close": 3617.53,
-    "mm50": 3869.404,
+    "close": 3598.84,
+    "mm50": 3857.953,
     "mm": "Abaixo MM50"
    },
    {
     "name": "Petróleo WTI",
     "pos": false,
-    "close": 81.82,
-    "mm50": 88.743,
+    "close": 84.53,
+    "mm50": 88.57,
     "mm": "Abaixo MM50"
    },
    {
     "name": "Dólar (DXY)",
     "pos": true,
-    "close": 106.145,
-    "mm50": 103.491,
+    "close": 106.125,
+    "mm50": 103.569,
     "mm": "Acima MM50"
    }
   ],
-  "nota": "Acima da MM50: DXY (+2,56%), DAX (+0,48%) e FTSE 100 (+0,21%). Abaixo: FXI (−4,92%), Ouro (−6,51%) e WTI (−7,80%)."
+  "nota": "Acima da MM50: DXY (+2,47%), DAX (+1,02%) e FTSE 100 (+0,63%). Abaixo: FXI (−3,79%), WTI (−4,56%) e Ouro (−6,72%)."
  }
 }
